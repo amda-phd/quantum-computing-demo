@@ -20,9 +20,11 @@ Credentials are read from a .env file in the project root:
 """
 
 import os
+from pathlib import Path
 from dotenv import load_dotenv
 
-load_dotenv()
+# Load .env from the project root (two levels up from utils/)
+load_dotenv(Path(__file__).parent.parent / ".env")
 
 
 def setup(use_simulator: bool = True, min_qubits: int = 1):
